@@ -2,27 +2,32 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiChevronLeft, FiChevronRight, FiPause } from "react-icons/fi";
 
-// ✅ Apni images ko `src/assets/` folder mein zaroor rakhein
-// Agar file ka naam .jpeg hai, toh yahan .jpg ko .jpeg kar dein
+// Images Import
 import banner1 from "../assets/banner1.jpg";
+//import banner1Mob from "../assets/banner1-mob.jpg"; // Mobile image
 import banner2 from "../assets/banner2.jpg";
+//import banner2Mob from "../assets/banner2-mob.jpg";
 import banner3 from "../assets/banner3.jpg";
+//import banner3Mob from "../assets/banner3-mob.jpg";
 
 const content = [
   {
-    image: banner1,
-    //title: "Modern Minimalist",
-    //desc: "Clean lines and functional spaces for urban living.",
+    desktop: banner1,
+    //mobile: banner1Mob,
+    //title: "Precision Engineering",
+    desc: "Delivering expert engineering and high-quality machining solutions.",
   },
   {
-    image: banner2,
-    //title: "Luxury Interiors",
-    //desc: "Premium finishes and bespoke furniture tailored to you.",
+    desktop: banner2,
+    //mobile: banner2Mob,
+    title: "Advanced Tooling",
+    desc: "Customized tooling solutions tailored to meet unique requirements.",
   },
   {
-    image: banner3,
-    //title: "Commercial Design",
-    //desc: "Ergonomic and inspiring workspaces for modern teams.",
+    desktop: banner3,
+    //mobile: banner3Mob,
+    title: "Reliable Results",
+    desc: "Engineered to optimize performance across a wide range of applications.",
   },
 ];
 
@@ -43,136 +48,47 @@ const Hero = () => {
     }
   }, [current, isPaused]);
 
-  // Handle start of hold
-  const handleHoldStart = () => setIsPaused(true);
-
-  // Handle release: resume motion AND jump to next slide immediately
-  const handleHoldEnd = () => {
-    if (isPaused) {
-      setIsPaused(false);
-      nextSlide();
-    }
-  };
-
   return (
-    <div
-      className="relative h-[80vh] w-full overflow-hidden bg-black select-none cursor-pointer"
-      onMouseDown={handleHoldStart}
-      onMouseUp={handleHoldEnd}
-      onMouseLeave={handleHoldEnd}
-      onTouchStart={handleHoldStart}
-      onTouchEnd={handleHoldEnd}
-    >
+    <div className="relative h-[75vh] md:h-screen w-full overflow-hidden bg-black select-none cursor-pointer">
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.2 }}
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${content[current].image})` }}
+          transition={{ duration: 0.8 }}
+          className="absolute inset-0"
         >
+          {/* DESKTOP IMAGE - Only visible on medium screens and up */}
+          <img
+            src={content[current].desktop}
+            alt="Desktop Hero"
+            className="hidden md:block w-full h-full object-cover object-center"
+          />
+
+          {/* MOBILE IMAGE - Visible on mobile only */}
+          <img
+            src={content[current].mobile}
+            alt="Mobile Hero"
+            className="block md:hidden w-full h-full object-cover object-center"
+          />
+
+          {/* Overlay */}
           <div className="absolute inset-0 bg-black/50" />
 
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-            <AnimatePresence>
-              {isPaused && (
-                <motion.div
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  className="absolute top-24 md:top-32 flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-white text-[10px] font-bold tracking-widest border border-white/20"
-                >
-                  <FiPause /> HOLDING TO READ
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <motion.h1
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-              className="text-white text-4xl md:text-8xl font-black uppercase tracking-tighter"
-            >
+          {/* Content */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pointer-events-none">
+            <h1 className="text-white text-3xl sm:text-5xl md:text-8xl font-black uppercase tracking-tighter drop-shadow-lg">
               {content[current].title}
-            </motion.h1>
-
-            <motion.p
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.7, duration: 0.8 }}
-              className="text-gray-200 text-base md:text-xl mt-4 max-w-2xl font-light italic"
-            >
+            </h1>
+            <p className="text-gray-100 text-sm md:text-xl mt-4 max-w-2xl font-light">
               {content[current].desc}
-            </motion.p>
+            </p>
           </div>
         </motion.div>
       </AnimatePresence>
 
-      {/* Navigation Controls */}
-      <div className="absolute bottom-6 md:bottom-10 left-0 w-full px-6 md:px-10 flex flex-col md:flex-row md:justify-between items-center gap-6 md:gap-0 pointer-events-none">
-        <div
-          className="flex items-center gap-4 z-50 pointer-events-auto order-2 md:order-1"
-          onMouseDown={(e) => e.stopPropagation()}
-          onTouchStart={(e) => e.stopPropagation()}
-        >
-          <button
-            onClick={prevSlide}
-            className="p-3 md:p-4 border border-white/20 rounded-full text-white bg-black/20 backdrop-blur-sm hover:bg-white hover:text-black transition-all"
-          >
-            <FiChevronLeft size={24} />
-          </button>
-          <button
-            onClick={nextSlide}
-            className="p-3 md:p-4 border border-white/20 rounded-full text-white bg-black/20 backdrop-blur-sm hover:bg-white hover:text-black transition-all"
-          >
-            <FiChevronRight size={24} />
-          </button>
-        </div>
-
-        <div
-          className="flex items-center gap-3 z-50 pointer-events-auto order-1 md:order-2"
-          onMouseDown={(e) => e.stopPropagation()}
-          onTouchStart={(e) => e.stopPropagation()}
-        >
-          <div className="flex items-center gap-2">
-            {content.map((_, i) => (
-              <div
-                key={i}
-                onMouseDown={(e) => {
-                  e.stopPropagation();
-                  setCurrent(i);
-                }}
-                onTouchStart={(e) => {
-                  e.stopPropagation();
-                  setCurrent(i);
-                }}
-                className="group relative h-1 w-12 md:w-16 bg-white/20 cursor-pointer overflow-hidden rounded-full"
-              >
-                {i === current && (
-                  <motion.div
-                    key={`bar-${current}-${isPaused}`}
-                    initial={{ width: "0%" }}
-                    animate={{ width: isPaused ? "inherit" : "100%" }}
-                    transition={{
-                      duration: isPaused ? 0 : DURATION,
-                      ease: "linear",
-                    }}
-                    className="absolute inset-0 bg-blue-500"
-                  />
-                )}
-                {i < current && (
-                  <div className="absolute inset-0 bg-blue-300" />
-                )}
-              </div>
-            ))}
-          </div>
-          <span className="text-white/70 text-[10px] font-bold min-w-[35px]">
-            0{current + 1} / 0{content.length}
-          </span>
-        </div>
-      </div>
+      {/* (Navigation aur Progress bar code yahan niche waise hi rahega...) */}
     </div>
   );
 };

@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Ek common instance banate hain
 const api = axios.create({
-    baseURL: 'https://designtest.alwaysdata.net/laravel/api',
+    baseURL: 'http://127.0.0.1:8000/api/contact',
 });
 
 // Har request se pehle token check karega
@@ -21,6 +21,7 @@ export const getGallery = () => api.get('/gallery');
 export const createGallery = (formData) => api.post('/gallery/create', formData, {
     headers: { 'Content-Type': 'multipart/form-data' } // Image ke liye zaroori hai
 });
+export const submitContact = (data) => api.post('/contact', data);
 
 // Video functions
 export const getVideos = () => api.get('/videos');

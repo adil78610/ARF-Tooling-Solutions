@@ -20,7 +20,7 @@ const Navbar = () => {
 
   const scrollLinks = [
     { name: "Home", to: "home" },
-    { name: "Services", to: "services" },
+    { name: "Solutions", to: "Solutions" },
     { name: "About", to: "about" },
   ];
 
@@ -187,7 +187,7 @@ const Navbar = () => {
               onClick={() => setIsOpen(false)}
               className="bg-blue-600 text-white p-4 rounded-2xl font-black uppercase tracking-widest text-sm"
             >
-              Get a Quote
+              Contact Us
             </ScrollLink>
           </motion.div>
         )}
