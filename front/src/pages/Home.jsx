@@ -65,8 +65,8 @@ const Home = () => {
       });
       setFormData({ name: "", email: "", message: "" });
 
-      setTimeout(() => setStatus({ loading: false, msg: "", type: "" }), 5000);
-    } catch (err) {
+      setTimeout(() => setStatus({ loading: false, msg: "", type: "" }), 5000);// 5 seconds wait time
+    } catch (err) {// Error part if mail not send
       // 1. Check karein agar server ne validation errors bheje hain (Status 422)
       if (err.response && err.response.status === 422) {
         const validationErrors = err.response.data.errors;

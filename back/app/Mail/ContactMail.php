@@ -27,7 +27,7 @@ class ContactMail extends Mailable
 public function build()
 {
     return $this->subject('New Inquiry')
-                    ->from($this->details['email'], $this->details['name'])
+                    // ->from($this->details['email'], $this->details['name'])
                     ->view('contact'); // resources/views/emails/contact.blade.php hona chahiye
 }
 }

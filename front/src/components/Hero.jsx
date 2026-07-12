@@ -15,19 +15,19 @@ const content = [
     desktop: banner1,
     //mobile: banner1Mob,
     //title: "Precision Engineering",
-    desc: "Delivering expert engineering and high-quality machining solutions.",
+    //desc: "Delivering expert engineering and high-quality machining solutions.",
   },
   {
     desktop: banner2,
     //mobile: banner2Mob,
-    title: "Advanced Tooling",
-    desc: "Customized tooling solutions tailored to meet unique requirements.",
+    //title: "Advanced Tooling",
+    //desc: "Customized tooling solutions tailored to meet unique requirements.",
   },
   {
     desktop: banner3,
-    //mobile: banner3Mob,
-    title: "Reliable Results",
-    desc: "Engineered to optimize performance across a wide range of applications.",
+    //mobile: banner3Mob, nako nika lo mai mobile ka size image create kar ko add kar tun.
+    //title: "Reliable Results",
+    //okay  done desc: "Engineered to optimize performance across a wide range of applications.",
   },
 ];
 
