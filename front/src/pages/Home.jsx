@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import honeycomb from "../assets/honeycomb.png";
 import autoImg from "../assets/auto.jpeg";
 import electronicsImg from "../assets/electronic.jpeg";
+import { submitContact } from '../api/axios'; // Import API function
 
 const Home = () => {
   // 1. FORM DATA STATE ADD KIYA
@@ -97,7 +98,7 @@ const Home = () => {
   };
 
   const Solutions = useMemo(() => [
-    { title: "Honeycomb", image: Honeycomb },
+    // { title: "Honeycomb", image: Honeycomb },
     { title: "Circular Saws", image: autoImg },
     { title: "SlitEX", image: electronicsImg },
     { title: "Solid Carbide End Mills", image: electronicsImg },
