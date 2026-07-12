@@ -97,7 +97,7 @@ const Home = () => {
   };
 
   const Solutions = useMemo(() => [
-    { title: "Honeycomb", image: Honeycomb },
+    { title: "honeycomb", image: honeycomb },
     { title: "Circular Saws", image: autoImg },
     { title: "SlitEX", image: electronicsImg },
     { title: "Solid Carbide End Mills", image: electronicsImg },
