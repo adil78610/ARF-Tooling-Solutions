@@ -31,10 +31,10 @@ const Footer = () => {
                   Home
                 </a>
                 <a
-                  href="#services"
+                  href="#Solutions"
                   className="hover:text-white transition-colors duration-200 font-light"
                 >
-                  Services
+                  Solutions
                 </a>
                 <a
                   href="#about"
