@@ -1,5 +1,8 @@
 // components/ScrollReveal.jsx
+<<<<<<< HEAD
 import React from 'react';
+=======
+>>>>>>> ae407d9017ccba2e1e8c576aea8e12116b6fa672
 import { motion } from 'framer-motion';
 
 export const FadeInUp = ({ children }) => (
@@ -11,6 +14,7 @@ export const FadeInUp = ({ children }) => (
   >
     {children}
   </motion.div>
+<<<<<<< HEAD
 );
 
 export const StaggerContainer = ({ children, className = "" }) => (
@@ -41,4 +45,6 @@ export const StaggerItem = ({ children }) => (
   >
     {children}
   </motion.div>
+=======
+>>>>>>> ae407d9017ccba2e1e8c576aea8e12116b6fa672
 );

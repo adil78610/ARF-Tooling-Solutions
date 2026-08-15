@@ -2,7 +2,11 @@ import axios from 'axios';
 
 // Ek common instance banate hain
 const api = axios.create({
+<<<<<<< HEAD
     baseURL: 'https://backend.arftoolingsolutions.com/public/api/',
+=======
+    baseURL: 'http://127.0.0.1:8000/api/contact',
+>>>>>>> ae407d9017ccba2e1e8c576aea8e12116b6fa672
 });
 
 // Har request se pehle token check karega
